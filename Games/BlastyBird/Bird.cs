@@ -13,8 +13,18 @@ namespace BlastyBird
         public Bird(Vector2 location)
         {
             Location = location;
-            var texture = Raylib.LoadTexture("Resources/Bird.png");
-            Body = new Sprite(texture, 2f);
+            var tilesTexture = Raylib.LoadTexture("Resources/TheYellowBirdS.png");
+            var frames = new List<Vector2>();
+            for (var y = 12; y <= 12; y += 1) //arbitrary number if I put zero it fills up ram at unprecedented speeds WHYYYYY
+            {
+                for (var x = 16; x <= 152; x +=56)
+                {
+                    frames.Add(new Vector2(x, y));
+                }
+            }
+            var size = new Vector2(34, 24);
+            Body = new AnimatedTilesSprite(tilesTexture, frames.ToArray(), size, 0.1f, 0.5f);
+            Body.StartAnimation(true);
 
         }
         #endregion
@@ -22,7 +32,7 @@ namespace BlastyBird
         #region Overrides
         public override void Draw(float delta)
         {
-            Body.Draw(Location);
+            Body.DrawAllTiles();
         }
 
         public override void Update(float delta)
@@ -33,7 +43,7 @@ namespace BlastyBird
 
         #region Properties
         public Vector2 Location{ get; set;}
-        public Sprite Body { get; set; }
+        public AnimatedTilesSprite Body { get; set; }
         #endregion
     }
 }
