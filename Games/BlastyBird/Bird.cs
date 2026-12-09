@@ -29,19 +29,25 @@ namespace BlastyBird
         #region Overrides
         public override void Draw(float delta)
         {
-            Body.DrawAllTiles();
+            //Body.DrawAllTiles();
             Body.DrawAnimation(Location, delta);
         }
 
         public override void Update(float delta)
         {
-            
+            YVelocity += 10; //akin to the 9.8 m/s earth gravity is AND the original Flappy Bird
+            Location = Location.Move(Go.Down, YVelocity * delta);
+            if (Game.KeyboardManager.IsKeyPressed(KeyboardKey.Space))
+            {
+                YVelocity = -320;
+            }
         }
         #endregion
 
         #region Properties
         public Vector2 Location{ get; set;}
         public AnimatedTilesSprite Body { get; set; }
+        public float YVelocity { get; set; }
         #endregion
     }
 }
