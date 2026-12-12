@@ -14,6 +14,10 @@ namespace BlastyBird
             var location = new Vector2(WindowWidth * 0.1f, WindowHeight / 2f);
             var bird = new Bird(location);
             GameObjects.Add(bird);
+
+            var groundY = new Vector2(WindowWidth / 2f, WindowHeight * 0.95f);
+            var ground = new Ground(groundY);
+            GameObjects.Add(ground);
         }
     }
 }

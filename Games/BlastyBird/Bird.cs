@@ -40,6 +40,7 @@ namespace BlastyBird
             if (Game.KeyboardManager.IsKeyPressed(KeyboardKey.Space))
             {
                 YVelocity = -320;
+                BlastyBirdGame.Current.PlaySound("Resources/sfx_wing.wav");
             }
         }
         #endregion

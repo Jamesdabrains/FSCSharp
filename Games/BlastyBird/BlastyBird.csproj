@@ -9,11 +9,31 @@
 
   <ItemGroup>
     <None Remove="Resources\Bird.png" />
+    <None Remove="Resources\FlappyGround.png" />
+    <None Remove="Resources\sfx_die.wav" />
+    <None Remove="Resources\sfx_point.wav" />
+    <None Remove="Resources\sfx_swooshing.wav" />
+    <None Remove="Resources\sfx_wing.wav" />
     <None Remove="Resources\The Yellow BirdS.png" />
   </ItemGroup>
 
   <ItemGroup>
     <Content Include="Resources\Bird.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\FlappyGround.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\sfx_die.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\sfx_point.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\sfx_swooshing.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\sfx_wing.wav">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\The Yellow BirdS.png">
