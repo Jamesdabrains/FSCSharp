@@ -35,12 +35,27 @@ namespace BlastyBird
 
         public override void Update(float delta)
         {
-            YVelocity += 10; //akin to the 9.8 m/s earth gravity is AND the original Flappy Bird
+            if (!GameOverMode)
+            {
+           YVelocity += 10; //akin to the 9.8 m/s earth gravity is AND the original Flappy Bird
+            }
+ 
+            
             Location = Location.Move(Go.Down, YVelocity * delta);
-            if (Game.KeyboardManager.IsKeyPressed(KeyboardKey.Space))
+            if (Game.KeyboardManager.IsKeyPressed(KeyboardKey.Space) && !GameOverMode)
             {
                 YVelocity = -320;
                 BlastyBirdGame.Current.PlaySound("Resources/sfx_wing.wav");
+            }
+
+            if (!GameOverMode) Location = Location.Move(Go.Down, YVelocity * delta);
+
+            var bottomOfTheBirdY = Location.Y + Body.Size.Y / 2;
+            if (!GameOverMode && bottomOfTheBirdY > (BlastyBirdGame.Current.Ground.GroundY.Y-50)) //50 to account for the sprite center yea
+            {
+                GameOverMode = true;
+                BlastyBirdGame.Current.PlaySound("Resources/sfx_crash.wav");
+                throw new GameOverException("You crashed and died!", 1f);
             }
         }
         #endregion
@@ -49,6 +64,7 @@ namespace BlastyBird
         public Vector2 Location{ get; set;}
         public AnimatedTilesSprite Body { get; set; }
         public float YVelocity { get; set; }
+        public bool GameOverMode { get; set; }
         #endregion
     }
 }
