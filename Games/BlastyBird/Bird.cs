@@ -41,7 +41,6 @@ namespace BlastyBird
            YVelocity += 10; //akin to the 9.8 m/s earth gravity is AND the original Flappy Bird
  
             
-            Location = Location.Move(Go.Down, YVelocity * delta);
             if (Game.KeyboardManager.IsKeyPressed(KeyboardKey.Space))
             {
                 YVelocity = -320;
@@ -51,11 +50,11 @@ namespace BlastyBird
             if (!GameOverMode) Location = Location.Move(Go.Down, YVelocity * delta);
 
             var bottomOfTheBirdY = Location.Y + Body.Size.Y / 2;
-            if (!GameOverMode && bottomOfTheBirdY > (BlastyBirdGame.Current.Ground.GroundY.Y-50)) //50 to account for the sprite center yea
+            if (!GameOverMode && bottomOfTheBirdY > (BlastyBirdGame.Current.Ground.GroundY.Y-45)) //50 to account for the sprite center yea
             {
                 GameOverMode = true;
                 BlastyBirdGame.Current.PlaySound("Resources/sfx_crash.wav");
-                throw new GameOverException("You doth crashed into thine ground, thou feeble ways shalt not be reminisced upon!", 1f);
+                throw new GameOverException("You doth crashed into thine ground, \n thou feeble ways shalt not be reminisced upon!", 1f);
             }
         }
         #endregion
